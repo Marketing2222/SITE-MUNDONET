@@ -10,7 +10,7 @@ const GENERAL_KEYS = [
   'site_name', 'admin_panel_name', 'logo_url', 'favicon_url', 'primary_color',
   'whatsapp_float', 'footer_cnpj', 'footer_anatel',
   'loading_mascot_url',
-  'splash_enabled', 'splash_bg_url', 'splash_logo_url',
+  'splash_enabled', 'splash_bg_url', 'splash_bg_url_mobile', 'splash_logo_url',
   'splash_cep_placeholder', 'splash_cep_button_text',
   'splash_btn_client_text', 'splash_btn_lead_text',
   'splash_bg_color1', 'splash_bg_color2',
@@ -154,6 +154,14 @@ export const ManageSettings = () => {
               <ImageUpload value={form.splash_bg_url || ''} onChange={v => set('splash_bg_url', v)} />
               <p style={{ fontSize: '0.8rem', color: 'var(--adm-text2)', marginTop: 4 }}>
                 Imagem que cobre toda a tela inicial. Se vazio, é exibido um degradê azul padrão.
+              </p>
+            </div>
+            <div className="admin-field">
+              <label>Imagem de Fundo — Celular</label>
+              <ImageUpload value={form.splash_bg_url_mobile || ''} onChange={v => set('splash_bg_url_mobile', v)} />
+              <p style={{ fontSize: '0.8rem', color: 'var(--adm-text2)', marginTop: 4 }}>
+                Usada apenas em telas de celular (até 720px). Se vazia, é usada a imagem principal.
+                Recomendado: vertical (retrato).
               </p>
             </div>
             <div className="admin-field">

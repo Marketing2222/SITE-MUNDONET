@@ -12,10 +12,19 @@
 .splash__bg {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(135deg, #00123f 0%, #00357f 45%, #005CFF 100%);
+  /* --bg-desk é definida no componente (imagem do admin ou degradê padrão) */
+  background-image: var(--bg-desk, linear-gradient(135deg, #00123f 0%, #00357f 45%, #005CFF 100%));
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+/* Imagem própria para celular (se cadastrada no admin).
+   Se --bg-mob não existir, cai automaticamente na imagem principal. */
+@media (max-width: 720px) {
+  .splash__bg {
+    background-image: var(--bg-mob, var(--bg-desk, linear-gradient(135deg, #00123f 0%, #00357f 45%, #005CFF 100%)));
+  }
 }
 
 /* ── Card de vidro (logo + CEP + ações num bloco só) ────────── */

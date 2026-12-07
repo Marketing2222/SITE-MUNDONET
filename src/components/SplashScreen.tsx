@@ -30,6 +30,7 @@ type UiSettings = typeof DEFAULT_UI;
 export const SplashScreen = ({ onEnter }: SplashScreenProps) => {
   const { settings, ready, cep, setCep, result, addressInfo, handleVerify, handleByAddress, reset, interest } = useCepChecker();
   const [bgUrl, setBgUrl] = useState('');
+  const [bgUrlMobile, setBgUrlMobile] = useState('');
   const [logoUrl, setLogoUrl] = useState(DEFAULT_LOGO);
   const [ui, setUi] = useState<UiSettings>(DEFAULT_UI);
   const [focused, setFocused] = useState(false);
@@ -57,6 +58,7 @@ export const SplashScreen = ({ onEnter }: SplashScreenProps) => {
         }
         const g = (key: string) => data[key]?.value || '';
         if (g('splash_bg_url')) setBgUrl(g('splash_bg_url'));
+        if (g('splash_bg_url_mobile')) setBgUrlMobile(g('splash_bg_url_mobile'));
         if (g('splash_logo_url')) setLogoUrl(g('splash_logo_url'));
         else if (g('logo_url')) setLogoUrl(g('logo_url'));
 
@@ -103,9 +105,15 @@ export const SplashScreen = ({ onEnter }: SplashScreenProps) => {
 
   const BLUE = '#005CFF'; // azul destaque dos botões
 
-  const bgStyle: CSSProperties = bgUrl
-    ? { backgroundImage: `url("${bgUrl}")` }
-    : { backgroundImage: `linear-gradient(135deg, ${ui.bgColor1} 0%, ${ui.bgColor2} 100%)` };
+  // Duas imagens como variáveis CSS: o media query (CSS) troca sozinho
+  // entre desktop e celular, sem JS, sem piscar na rotação da tela.
+  // Se a mobile estiver vazia, o CSS cai automaticamente na principal.
+  const bgStyle = {
+    '--bg-desk': bgUrl
+      ? `url("${bgUrl}")`
+      : `linear-gradient(135deg, ${ui.bgColor1} 0%, ${ui.bgColor2} 100%)`,
+    ...(bgUrlMobile ? { '--bg-mob': `url("${bgUrlMobile}")` } : {}),
+  } as CSSProperties;
 
   return (
     <div

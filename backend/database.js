@@ -896,6 +896,7 @@ export async function initDB() {
     // Ativação e imagens
     { key:'splash_enabled', value:'true', label:'Tela Inicial: Ativada' },
     { key:'splash_bg_url', value:'', label:'Tela Inicial: Imagem de Fundo (Papel de Parede)' },
+    { key:'splash_bg_url_mobile', value:'', label:'Tela Inicial: Imagem de Fundo — Celular' },
     { key:'splash_logo_url', value:'', label:'Tela Inicial: Logo' },
     // Textos
     { key:'splash_cep_placeholder', value:'Digite seu CEP', label:'Tela Inicial: Texto do Campo de CEP' },
