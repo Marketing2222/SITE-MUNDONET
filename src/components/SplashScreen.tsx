@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { flushSync } from 'react-dom';
 import '../styles/SplashScreen.css';
 import useCepChecker from '../hooks/useCepChecker';
 import { buildWhatsAppLink, formatPhone } from '../lib/cep';
@@ -83,8 +84,25 @@ export const SplashScreen = ({ onEnter }: SplashScreenProps) => {
   const showForm = result === 'idle' || result === 'invalid';
 
   const focusCep = () => {
-    if (!showForm) reset();
-    setTimeout(() => inputRef.current?.focus(), 30);
+    // ⚠️ O foco precisa acontecer DENTRO do gesto do usuário (click/touch).
+    // setTimeout/await/rAF quebram esse contexto e o celular NÃO abre o teclado.
+    const focusNow = () => {
+      const el = inputRef.current;
+      if (!el) return false;
+      el.focus();
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return true;
+    };
+
+    if (focusNow()) return; // caso normal: formulário de CEP já está na tela
+
+    // Formulário não está na tela (modo "não sei meu CEP" ou resultado):
+    // flushSync renderiza AGORA, ainda dentro do gesto → o campo existe e é focado
+    flushSync(() => {
+      setAddrMode(false);
+      reset();
+    });
+    focusNow();
   };
 
   const handleReset = () => {
@@ -135,6 +153,7 @@ export const SplashScreen = ({ onEnter }: SplashScreenProps) => {
                     className="splash__input"
                     type="text"
                     inputMode="numeric"
+                    pattern="[0-9]*"
                     autoComplete="postal-code"
                     maxLength={9}
                     placeholder={ui.cepPlaceholder}
