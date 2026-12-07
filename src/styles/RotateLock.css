@@ -1,0 +1,76 @@
+/* ── Bloqueio de rotação (só no layout mobile) ──
+   Oculto por padrão. O overlay só aparece quando TODAS as condições
+   do media query abaixo valem: dispositivo touch + tela deitada + altura
+   baixa (celular). Telas largas / desktop / tablet em paisagem
+   (altura > 600px) e modo "site para desktop" nunca entram aqui. */
+
+.rotate-lock {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200000; /* acima da splash e de tudo mais */
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(135deg, #00123f 0%, #00357f 55%, #005CFF 100%);
+  color: #fff;
+}
+
+.rotate-lock__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 320px;
+}
+
+.rotate-lock__icon {
+  width: 76px;
+  height: 76px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  animation: rotate-lock-turn 2.6s ease-in-out infinite;
+}
+
+@keyframes rotate-lock-turn {
+  0%,
+  20% {
+    transform: rotate(0deg);
+  }
+  65%,
+  100% {
+    transform: rotate(90deg);
+  }
+}
+
+.rotate-lock__title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.rotate-lock__hint {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  opacity: 0.85;
+}
+
+/* Celular deitado (touch + paisagem + altura curta) → mostra o aviso.
+   Desktop em janela baixa não cai aqui (pointer: fine).
+   Tablet em paisagem não cai aqui (altura > 600px).
+   "Site para desktop" no celular não cai aqui (viewport alto/largo demais). */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
+  .rotate-lock {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotate-lock__icon {
+    animation: none;
+    transform: rotate(90deg);
+  }
+}

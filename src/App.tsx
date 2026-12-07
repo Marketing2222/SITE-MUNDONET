@@ -19,6 +19,7 @@ import Contact from './components/Contact';
 import ExitPopup from './components/ExitPopup';
 import SplashScreen from './components/SplashScreen';
 import CepChecker from './components/CepChecker';
+import RotateLock from './components/RotateLock';
 import Webchat from './components/Webchat';
 import { openOpaChat } from './utils/webchat';
 import Footer from './components/Footer';
@@ -407,8 +408,10 @@ function App() {
   }, []);
 
   return (
-    <Routes>
-      <Route path="/" element={<PublicSite />} />
+    <>
+      <RotateLock />
+      <Routes>
+        <Route path="/" element={<PublicSite />} />
       <Route path="/vem-pra-mundonet" element={<><LandingPage /><CepChecker /></>} />
       <Route path="/indique-e-ganhe" element={<><Header prefix="ig_" /><IndiqueGanhe /><Footer prefix="ig_" /><CepChecker /></>} />
       <Route path="/para-empresas" element={<><Header prefix="emp_" /><ParaEmpresas /><Footer prefix="emp_" /><CepChecker /></>} />
@@ -430,7 +433,8 @@ function App() {
         <Route path="cep-history" element={<ManageCepHistory />} />
       </Route>
       <Route path="*" element={<NotFound />} />
-    </Routes>
+      </Routes>
+    </>
   );
 }
 
