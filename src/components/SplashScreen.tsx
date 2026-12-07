@@ -101,6 +101,8 @@ export const SplashScreen = ({ onEnter }: SplashScreenProps) => {
     }
   };
 
+  const BLUE = '#005CFF'; // azul destaque dos botões
+
   const bgStyle: CSSProperties = bgUrl
     ? { backgroundImage: `url("${bgUrl}")` }
     : { backgroundImage: `linear-gradient(135deg, ${ui.bgColor1} 0%, ${ui.bgColor2} 100%)` };
@@ -266,7 +268,7 @@ export const SplashScreen = ({ onEnter }: SplashScreenProps) => {
                   </button>
                   <a
                     className={`splash__mini splash__mini--ghost ${leadValid ? '' : 'is-disabled'}`}
-                    style={{ color: ui.btn2Color, borderColor: ui.btn2Color }}
+                    style={{ backgroundColor: BLUE, color: '#fff', borderColor: BLUE }}
                     href={buildWhatsAppLink(settings.whatsapp_link, cep, addressInfo, {
                       name: leadNameUp,
                       whatsapp: leadDigits,
@@ -384,7 +386,7 @@ export const SplashScreen = ({ onEnter }: SplashScreenProps) => {
           <button
             type="button"
             className="splash__cta splash__cta--outline"
-            style={{ color: ui.btn2Color, borderColor: ui.btn2Color }}
+            style={{ backgroundColor: BLUE, color: '#fff', borderColor: BLUE }}
             onClick={focusCep}
           >
             {ui.btnLeadText}

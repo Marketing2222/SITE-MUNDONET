@@ -30,13 +30,13 @@
   align-items: center;
   text-align: center;
   animation: splashIn 0.6s ease both;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(4, 10, 30, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
   border-radius: 26px;
   padding: 34px 32px;
-  box-shadow: 0 30px 70px rgba(0, 8, 30, 0.4);
+  box-shadow: 0 30px 70px rgba(0, 8, 30, 0.55);
 }
 
 /* No resultado, não mostra SOU/QUERO SER CLIENTE (já tem "Acessar o site") */
@@ -84,7 +84,7 @@
 }
 
 .splash__input::placeholder {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.88);
   letter-spacing: 1px;
 }
 
@@ -133,9 +133,10 @@
 /* ── Resultados ─────────────────────────────────────────────── */
 .splash__result {
   width: 100%;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(8px);
+  background: rgba(4, 10, 30, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-radius: 18px;
   padding: 20px;
   text-align: center;
@@ -186,19 +187,20 @@
 }
 
 .splash__mini--ghost {
-  background: transparent;
+  background: #005CFF;
   color: #fff;
-  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  border: none;
+  box-shadow: 0 8px 22px rgba(0, 60, 180, 0.45);
 }
 
 .splash__mini--ghost:hover {
-  background: rgba(255, 255, 255, 0.14);
+  filter: brightness(1.12);
 }
 
 .splash__link {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.92);
   font-family: inherit;
   font-size: 0.8rem;
   text-decoration: underline;
@@ -221,14 +223,14 @@
 .splash__interest-title {
   margin: 0;
   font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.95);
   line-height: 1.4;
 }
 
 .splash__interest-input {
   width: 100%;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(4, 10, 30, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.32);
   border-radius: 10px;
   color: #fff;
   font-family: inherit;
@@ -262,8 +264,8 @@
 
 .splash__lead-input {
   width: 100%;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(4, 10, 30, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.32);
   border-radius: 10px;
   color: #fff;
   font-family: inherit;
@@ -284,7 +286,7 @@
 .splash__lead-hint {
   margin: 0;
   font-size: 0.76rem;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.95);
   text-align: center;
   line-height: 1.4;
 }
@@ -348,13 +350,14 @@
 }
 
 .splash__cta--outline {
-  background: transparent;
+  background: #005CFF;
   color: #ffffff;
-  border: 2px solid rgba(255, 255, 255, 0.85);
+  border: 2px solid #005CFF;
+  box-shadow: 0 8px 22px rgba(0, 60, 180, 0.45);
 }
 
 .splash__cta--outline:hover {
-  background: rgba(255, 255, 255, 0.14);
+  filter: brightness(1.12);
 }
 
 /* ── Responsivo ─────────────────────────────────────────────── */
