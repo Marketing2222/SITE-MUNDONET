@@ -130,9 +130,6 @@
     fbq('init', '1073903524993783');
     fbq('track', 'PageView');
     </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1073903524993783&ev=PageView&noscript=1"
-    /></noscript>
     <!-- End Meta Pixel Code -->
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-RSXXBLWD5F"></script>
@@ -148,6 +145,11 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TV94Z48L"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
+    <!-- Meta Pixel (noscript: precisava sair do <head>, onde <img> em <noscript> não é válida) -->
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1073903524993783&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel (noscript) -->
     <div id="loading-screen">
       <div id="loading-mascot-area"></div>
       <div class="loading-dots">
