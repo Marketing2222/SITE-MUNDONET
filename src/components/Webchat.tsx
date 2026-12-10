@@ -82,11 +82,15 @@ export default function Webchat({ baseUrl, token, anonimo = true, welcome = '', 
       style.id = STYLE_ID;
       document.head.appendChild(style);
     }
-    style.textContent = `${hideIcon ? '.opa_ico { display: none !important; }' : ''}\n${customCss}`;
+    // Oculta o botão próprio do OPA (.opa-widget-button = o laranja com 3
+    // pontinhos; .opa_ico = classe antiga). O chat passa a ser aberto só
+    // pelo Mundinho (botão flutuante), que chama openOpaChat().
+    const hideOpa = '#opa-widget-root .opa-widget-button, .opa_ico { display: none !important; }';
+    style.textContent = `${hideIcon ? hideOpa : ''}\n${customCss}`;
     return () => {
-      // ao sair (ex.: página do admin), mantém o ícone do OPA oculto
+      // ao sair (ex.: página do admin), mantém o botão do OPA oculto
       const s = document.getElementById(STYLE_ID) as HTMLStyleElement | null;
-      if (s) s.textContent = '.opa_ico { display: none !important; }';
+      if (s) s.textContent = hideOpa;
     };
   }, [hideIcon, customCss]);
 
